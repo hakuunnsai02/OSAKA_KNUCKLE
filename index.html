@@ -5615,8 +5615,23 @@
       if (isClear && currentStage < 3) nextBtn.classList.remove('hidden');
       else nextBtn.classList.add('hidden');
     }
-    document.getElementById('btnRestart').textContent = isClear ? 'PLAY AGAIN' : 'RETRY';
+    document.getElementById('btnRestart').textContent = isClear ? (currentStage === 3 ? 'TITLE' : 'PLAY AGAIN') : 'RETRY';
     ov.classList.remove('hidden');
+  }
+
+  function returnToTitle() {
+    stopContinueTimer();
+    stopBgm();
+    resetAllSticks();
+    if (animFrameId) { cancelAnimationFrame(animFrameId); animFrameId = null; }
+    document.getElementById('overlayEnd').classList.add('hidden');
+    document.getElementById('overlayContinue').classList.add('hidden');
+    document.getElementById('overlayPause').classList.add('hidden');
+    document.getElementById('overlayStart').classList.remove('hidden');
+    clearPadFocus();
+    padMenuState = 'title';
+    padMenuIdx = 0;
+    gameState = 'title';
   }
 
   function loop(ts) {
@@ -5692,7 +5707,10 @@
   if (btnS3) btnS3.addEventListener('click', () => startGame(3, false));
   document.getElementById('btnContinueYes').addEventListener('click', continueGame);
   document.getElementById('btnContinueNo').addEventListener('click', () => { stopContinueTimer(); endGame(false, continueReason); });
-  document.getElementById('btnRestart').addEventListener('click', () => startGame(currentStage, false));
+  document.getElementById('btnRestart').addEventListener('click', () => {
+    if (gameState === 'clear' && currentStage === 3) returnToTitle();
+    else startGame(currentStage, false);
+  });
   document.getElementById('btnPause').addEventListener('click', togglePause);
   document.getElementById('btnResume').addEventListener('click', togglePause);
 
