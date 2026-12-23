@@ -1,0 +1,26 @@
+{
+  "name": "OSAKA KNUCKLE — Arcade Edition",
+  "short_name": "OSAKA KNUCKLE",
+  "description": "16-bit arcade belt-scrolling beat-'em-up set in Osaka.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#090d1a",
+  "theme_color": "#090d1a",
+  "lang": "ja",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
