@@ -4616,7 +4616,7 @@
           const _isFlying = ((e.isThrown && e.yOff < -8) || _useSeoiRot || (e.state === 'down' && e.yOff < -12));
           if (_isFlying && _flyImg && _flyImg.complete && _flyImg.naturalWidth > 0) {
             const _fa = e.hp <= 0 ? Math.max(0, e.stateTimer * 2) : (e.flash > 0 ? 0.65 : 1);
-            const _fw = Math.round((e.type === 's4boss' ? 242 : ((e.type === 's3boss' || e.type === 's2boss' || e.type === 'heavy') ? 210 : 186)) * e.scale);
+            const _fw = Math.round((e.type === 's4boss' ? 242 : (e.type === 's3boss' ? 182 : (e.type === 's2boss' ? 210 : (e.type === 'heavy' ? 188 : (e.type === 'punk' ? 162 : (e.type === 'female' ? 222 : 186)))))) * e.scale);
             const _fh = Math.round(_fw * (_flyImg.naturalHeight / _flyImg.naturalWidth));
             ctx.save();
             ctx.globalAlpha = _fa;
