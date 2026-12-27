@@ -1856,7 +1856,7 @@
   let stageFadeIn = 0;
   function beginStageClear(stageNum) {
     if (stageClearSeq && stageClearSeq.active) return;
-    const isFinal = stageNum >= 4;
+    const isFinal = stageNum >= 5;
     const dur = isFinal ? 3.4 : 3.2;
     stageClearSeq = { active: true, stage: stageNum, timer: dur, max: dur, nextStage: isFinal ? null : stageNum + 1, flash: 0.45 };
     zoneBannerTimer = 0;
@@ -6970,13 +6970,13 @@
     titleEl.textContent = titleText;
     titleEl.style.color = isClear ? '#facc15' : '#f43f5e';
     subEl.textContent = isClear
-      ? (currentStage === 5 ? '暗峠の夜明けに黒鉄鬼丸を打ち破った！' : (currentStage === 4 ? '枚岡神社の平和を守り抜いた！' : (currentStage === 3 ? '額田駅から枚岡駅を守り抜いた！' : (currentStage === 2 ? '近鉄なんばエクスプレスを制圧した！' : '道頓堀のストリートに平和を取り戻した！'))))
+      ? (currentStage === 5 ? '暗峠の夜明けにソムチャイを打ち破った！' : (currentStage === 4 ? '枚岡神社の平和を守り抜いた！' : (currentStage === 3 ? '額田駅から枚岡駅を守り抜いた！' : (currentStage === 2 ? '近鉄なんばエクスプレスを制圧した！' : '道頓堀のストリートに平和を取り戻した！'))))
       : '力尽きた… もう一度挑戦しよう！';
     document.getElementById('endScore').textContent = String(player.score).padStart(7, '0');
     document.getElementById('endKOs').textContent = String(player.kos);
     const nextBtn = document.getElementById('btnNextStage');
     if (nextBtn) {
-      if (isClear && currentStage < 4) nextBtn.classList.remove('hidden');
+      if (isClear && currentStage < 5) nextBtn.classList.remove('hidden');
       else nextBtn.classList.add('hidden');
     }
     document.getElementById('btnRestart').textContent = isClear ? (currentStage === 5 ? 'TITLE' : 'PLAY AGAIN') : 'RETRY';
