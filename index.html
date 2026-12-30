@@ -6755,8 +6755,28 @@
     }
   }
 
+  function drawCropFaceBox(img, cols, sx, sy, sw, sh, x, y, borderColor) {
+    ctx.save();
+    ctx.fillStyle = '#0f172a';
+    ctx.fillRect(x, y, 36, 36);
+    ctx.beginPath();
+    ctx.rect(x + 2, y + 2, 32, 32);
+    ctx.clip();
+    if (img && img.complete && img.naturalWidth > 0) {
+      ctx.drawImage(img, sx, sy, sw, sh, x + 2, y + 2, 32, 32);
+    }
+    ctx.restore();
+    ctx.strokeStyle = borderColor;
+    ctx.lineWidth = 2;
+    ctx.strokeRect(x, y, 36, 36);
+  }
+
   function drawHUD() {
-    drawFaceBox('hero_face', 14, 12, '#facc15');
+    if (images.heroActionsHd && images.heroActionsHd.complete && images.heroActionsHd.naturalWidth > 0) {
+      drawCropFaceBox(images.heroActionsHd, 5, 104, 14, 50, 50, 14, 12, '#facc15');
+    } else {
+      drawFaceBox('hero_face', 14, 12, '#facc15');
+    }
 
     ctx.font = 'bold 12px "Press Start 2P", monospace';
     ctx.fillStyle = '#f8fafc';
@@ -6791,48 +6811,23 @@
       const eType = activeEnemyHud.type;
       const isF = eType === 'female';
       const isHv = eType === 'heavy';
-      const isAnyBoss = eType === 'boss' || eType === 's2boss' || eType === 's3boss' || eType === 's4boss';
+      const isAnyBoss = eType === 'boss' || eType === 's2boss' || eType === 's3boss' || eType === 's4boss' || eType === 's5boss';
       const portraitSpecs = {
-        s4boss:   { img: images.s4Boss,        n: 4, fx: 0.34, fy: 0.06, fw: 0.36, fh: 0.36, col: '#ef4444' },
-        s4karate: { img: images.s4Karate,      n: 4, fx: 0.32, fy: 0.09, fw: 0.34, fh: 0.34, col: '#38bdf8' },
-        s3boss:   { img: images.s3BossActions, n: 4, fx: 0.34, fy: 0.05, fw: 0.32, fh: 0.32, col: '#f43f5e' },
-        s2boss:   { img: images.s2Boss,        n: 4, fx: 0.27, fy: 0.04, fw: 0.34, fh: 0.34, col: '#f43f5e' },
+        punk:     { img: images.punkActionsHd,  n: 5, sx: 104, sy: 13, sw: 50, sh: 50, col: '#38bdf8' },
+        knife:    { img: images.knifeActionsHd, n: 5, sx: 101, sy: 12, sw: 50, sh: 50, col: '#38bdf8' },
+        disciple: { img: images.enemyDisciple,  n: 8, sx:  73, sy: 16, sw: 46, sh: 46, col: '#ef4444' },
+        female:   { img: images.enemyFemale,    n: 8, sx:  84, sy: 16, sw: 48, sh: 48, col: '#fb7185' },
+        heavy:    { img: images.enemyHeavy,     n: 8, sx:  80, sy: 11, sw: 50, sh: 50, col: '#fbbf24' },
+        s4karate: { img: images.s4Karate,       n: 4, sx:  68, sy: 16, sw: 44, sh: 44, col: '#38bdf8' },
+        s5mt:     { img: images.s5MtActions,    n: 4, sx:  83, sy: 15, sw: 42, sh: 42, col: '#38bdf8' },
+        s2boss:   { img: images.s2Boss,         n: 4, sx:  92, sy: 10, sw: 48, sh: 48, col: '#f43f5e' },
+        s3boss:   { img: images.s3BossActions,  n: 4, sx:  84, sy: 11, sw: 54, sh: 54, col: '#f43f5e' },
+        s4boss:   { img: images.s4Boss,         n: 4, sx:  84, sy: 11, sw: 50, sh: 50, col: '#ef4444' },
+        s5boss:   { img: images.s5BossActions,  n: 4, sx:  86, sy: 23, sw: 46, sh: 46, col: '#f43f5e' },
       };
       const ps = portraitSpecs[eType];
       if (ps && ps.img && ps.img.complete && ps.img.naturalWidth > 0) {
-        const fcw = ps.img.naturalWidth / ps.n;
-        const fch = ps.img.naturalHeight;
-        ctx.save();
-        ctx.fillStyle = '#0f172a';
-        ctx.fillRect(ex, 56, 36, 36);
-        ctx.strokeStyle = ps.col;
-        ctx.lineWidth = 2;
-        ctx.strokeRect(ex, 56, 36, 36);
-        ctx.drawImage(ps.img, fcw * ps.fx, fch * ps.fy, fcw * ps.fw, fch * ps.fh, ex + 2, 58, 32, 32);
-        ctx.restore();
-      } else if (eType === 'disciple' && images.enemyDisciple && images.enemyDisciple.complete) {
-        const fs = images.enemyDisciple;
-        const fcw = fs.naturalWidth / 6;
-        ctx.save();
-        ctx.fillStyle = '#0f172a';
-        ctx.fillRect(ex, 56, 36, 36);
-        ctx.strokeStyle = '#ef4444';
-        ctx.lineWidth = 2;
-        ctx.strokeRect(ex, 56, 36, 36);
-        ctx.drawImage(fs, 0, 0, fcw, fs.naturalHeight, ex - 6, 54, 48, 44);
-        ctx.restore();
-      } else if ((isF && images.enemyFemale && images.enemyFemale.complete) || (isHv && images.enemyHeavy && images.enemyHeavy.complete)) {
-        const fs = isF ? images.enemyFemale : images.enemyHeavy;
-        const fcw = fs.naturalWidth / 8;
-        ctx.save();
-        ctx.fillStyle = '#0f172a';
-        ctx.fillRect(ex, 56, 36, 36);
-        ctx.strokeStyle = isF ? '#fb7185' : '#fbbf24';
-        ctx.lineWidth = 2;
-        ctx.strokeRect(ex, 56, 36, 36);
-        // Crop head/face nicely from C0
-        ctx.drawImage(fs, isF ? fcw * 0.25 : fcw * 0.28, 12, fcw * 0.48, 72, ex + 2, 58, 32, 32);
-        ctx.restore();
+        drawCropFaceBox(ps.img, ps.n, ps.sx, ps.sy, ps.sw, ps.sh, ex, 56, ps.col);
       } else {
         const fKey = eType === 'boss' ? 'boss_face' : (eType === 'knife' ? 'knife_face' : 'punk_face');
         drawFaceBox(fKey, ex, 56, eType === 'boss' ? '#f43f5e' : '#38bdf8');
